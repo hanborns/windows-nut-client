@@ -8,6 +8,12 @@ Shuts a Windows PC down in time when the power fails, using a UPS that is attach
 
 Windows 10 1809 or later on x64, x86 and ARM64. German and English.
 
+## Installation
+
+Download the installer from the [releases](https://github.com/hanborns/windows-nut-client/releases).
+It is not signed yet, so Windows SmartScreen may show a warning.
+For a first try, switch on *Test mode* in the settings: the PC then only logs the shutdown.
+
 ## When the PC shuts down
 
 | Mode | Shutdown |
@@ -44,6 +50,14 @@ dotnet run --project tools/FakeUps -- 13493 ups.txt      # ups.txt: lines such a
 dotnet run --project src/NutClient.Service -- --no-shutdown --pipe NutClient.Dev --data .\artifacts\dev
 dotnet run --project src/NutClient.App -- --pipe NutClient.Dev
 ```
+
+### Publishing a release
+
+1. Raise `Version` in `Directory.Build.props`, commit and push.
+2. `git tag v0.2.0` and `git push origin v0.2.0`, with the same version.
+
+GitHub Actions then tests, builds the installer and publishes it as a release. Every push to `main` is built as well;
+its installer is attached to the workflow run.
 
 ### Adding a language
 
