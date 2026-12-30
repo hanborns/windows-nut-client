@@ -64,13 +64,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check that the tag matches the version
-        if: github.ref_type == 'tag'
+      - name: Check the version, its release notes and the tag
         shell: pwsh
         run: |
           [xml]$props = Get-Content Directory.Build.props
           $version = $props.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
-          if ($env:GITHUB_REF_NAME -ne "v$version") {
+          if ((Get-Content CHANGELOG.md) -cnotcontains "## $version") { throw "CHANGELOG.md has no section for $version" }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
             throw "Tag $env:GITHUB_REF_NAME does not match version $version in Directory.Build.props"
           }
 
@@ -85,6 +85,15 @@ jobs:
       - name: Scan with Microsoft Defender
         shell: powershell
         run: .\.github\scripts\defender-scan.ps1 -Path artifacts\publish, (Get-Item artifacts\NutClient-*-setup.exe).FullName
+
+      - name: Install, update and uninstall
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo $env:GITHUB_REPOSITORY --pattern 'NutClient-*-setup.exe' --dir previous
+          if ($LASTEXITCODE -ne 0) { throw 'The last release could not be downloaded' }
+          .\.github\scripts\install-test.ps1 -Installer (Get-Item artifacts\NutClient-*-setup.exe).FullName -Previous (Get-Item previous\*.exe).FullName
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -143,6 +152,10 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: installer
@@ -154,7 +167,13 @@ jobs:
           VIRUSTOTAL: ${{ needs.virustotal.outputs.summary }}
         run: |
           file=$(ls NutClient-*-setup.exe)
-          cat > notes.md <<EOF
+          # The section of this version in the changelog, without its heading.
+          awk -v heading="## ${GITHUB_REF_NAME#v}" '$0 == heading { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          cat >> notes.md <<EOF
+
+          ## Download
+
           One installer for Windows 10 1809 or later on x64, x86 and ARM64.
 
           The installer is not signed yet, so Windows SmartScreen may show a warning.

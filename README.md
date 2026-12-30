@@ -31,6 +31,28 @@ In the FSD modes a low battery first gives the server 15 seconds to send the FSD
 An offset *after* FSD is risky: the primary waits only `HOSTSYNC` (default 15 s) before it may switch off the UPS.
 Programs are closed forcibly, because a dialog about unsaved work must not hold up the shutdown.
 
+## Windows event log
+
+The service writes every event to *Windows Logs > Application* with the source `NutClient`, e.g. for monitoring tools:
+
+| ID | Level | Event |
+|---|---|---|
+| 100 | Information | Service started |
+| 101 | Information | Settings changed |
+| 200 | Warning | Power failure, running on UPS power |
+| 201 | Information | Mains power is back |
+| 202 | Warning | UPS battery low |
+| 203 | Warning | The NUT server ordered the shutdown (FSD) |
+| 204 | Warning | UPS battery should be replaced |
+| 300 | Warning | Connection to the UPS lost |
+| 301 | Information | Connection to the UPS restored |
+| 302 | Warning | User name or password rejected |
+| 400 | Warning | Windows is being shut down |
+| 401 | Warning | Test mode: Windows would be shut down now |
+| 402 | Error | Windows could not be shut down |
+
+ID 0 is used for starting and stopping the service and for internal errors.
+
 ## NUT server
 
 Add a user to `upsd.users`, and let `upsd` listen on the network (`LISTEN` in `upsd.conf`):
@@ -55,8 +77,9 @@ dotnet run --project src/NutClient.App -- --pipe NutClient.Dev
 
 ### Publishing a release
 
-1. Raise `Version` in `Directory.Build.props`, commit and push.
-2. `git tag v0.2.0` and `git push origin v0.2.0`, with the same version.
+1. Raise `Version` in `Directory.Build.props` and describe the changes in `CHANGELOG.md`; that section becomes the release notes.
+2. Commit, push and wait until the build of `main` is green. Version tags are protected and cannot be moved afterwards.
+3. `git tag v0.2.0` and `git push origin v0.2.0`, with the same version.
 
 GitHub Actions then tests, builds the installer and publishes it as a release. There is no release if CodeQL finds a serious
 security problem, a NuGet package has a known serious vulnerability, or Microsoft Defender detects something in the result. The release notes link to a VirusTotal report,
