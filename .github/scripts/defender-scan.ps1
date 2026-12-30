@@ -9,15 +9,28 @@ $tool = Get-ChildItem "$env:ProgramData\Microsoft\Windows Defender\Platform\*\Mp
 if (-not $tool) { $tool = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" }
 
 if ((Get-Service WinDefend).Status -ne 'Running') { Start-Service WinDefend }
-& $tool -SignatureUpdate -MMPC | Out-Host
-if ($LASTEXITCODE -ne 0) { Write-Warning 'The signatures could not be updated' }
+# The runner may be updating Defender itself at the same time, which restarts the service. So technical errors are retried.
+$attempts = 6
+for ($i = 1; $i -le $attempts; $i++) {
+    & $tool -SignatureUpdate -MMPC | Out-Host
+    if ($LASTEXITCODE -eq 0) { break }
+    Write-Warning "The signatures could not be updated (attempt $i)"
+    Start-Sleep 20
+}
 $status = Get-MpComputerStatus
 "Signatures $($status.AntivirusSignatureVersion) from $($status.AntivirusSignatureLastUpdated)"
 if ($status.AntivirusSignatureLastUpdated -lt (Get-Date).AddDays(-7)) { throw 'The Defender signatures are too old' }
 
 function Invoke-Scan([string]$Target) {
-    $output = & $tool -Scan -ScanType 3 -File $Target -DisableRemediation | Out-String
-    [pscustomobject]@{ Code = $LASTEXITCODE; Output = $output }
+    for ($i = 1; $i -le $attempts; $i++) {
+        $output = & $tool -Scan -ScanType 3 -File $Target -DisableRemediation | Out-String
+        $code = $LASTEXITCODE
+        # A threat has the same exit code 2 but not this message; it is never retried.
+        if ($code -eq 0 -or $output -notmatch 'Failed with hr') { break }
+        Write-Warning "The scan did not run (attempt $i):`n$output"
+        Start-Sleep 20
+    }
+    [pscustomobject]@{ Code = $code; Output = $output }
 }
 
 # Proves that the scan works: the harmless EICAR test file must be found. It is split here so that this script is not.
