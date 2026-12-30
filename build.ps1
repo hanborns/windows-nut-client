@@ -9,7 +9,7 @@ function Invoke-Checked([string]$File, [string[]]$Arguments) {
 }
 
 [xml]$props = Get-Content Directory.Build.props
-$version = $props.Project.PropertyGroup.Version
+$version = $props.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
 if (-not $SkipTests) { Invoke-Checked dotnet @('test', 'tests\NutClient.Tests') }
 
 $publish = Join-Path $PSScriptRoot 'artifacts\publish'

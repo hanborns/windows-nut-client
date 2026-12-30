@@ -69,7 +69,7 @@ jobs:
         shell: pwsh
         run: |
           [xml]$props = Get-Content Directory.Build.props
-          $version = $props.Project.PropertyGroup.Version
+          $version = $props.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
           if ($env:GITHUB_REF_NAME -ne "v$version") {
             throw "Tag $env:GITHUB_REF_NAME does not match version $version in Directory.Build.props"
           }
