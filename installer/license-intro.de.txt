@@ -1,0 +1,12 @@
+NUT CLIENT FÜR WINDOWS
+
+Copyright 2026 Hanno Borns
+https://github.com/hanborns/windows-nut-client
+
+BITTE VOR DER INSTALLATION LESEN
+
+Dieses Programm fährt Ihren PC selbstständig herunter. Laufende Programme werden dabei zwangsweise beendet, nicht gespeicherte Daten gehen verloren. Es kann auch vorkommen, dass der PC nicht rechtzeitig herunterfährt, zum Beispiel wegen falscher Einstellungen, einer Netzwerkstörung, einer ungeeigneten oder gealterten USV oder eines Programmfehlers. Testen Sie Ihre Einrichtung, sichern Sie Ihre Daten, und setzen Sie das Programm nicht ein, wo ein Ausfall Menschen gefährden könnte.
+
+Das Programm ist kostenlos und steht unter der Apache License 2.0 (Teil 1 unten). Es wird ohne Gewährleistung bereitgestellt (Abschnitt 7). Die Haftung ist ausgeschlossen, soweit das Gesetz es zulässt (Abschnitt 8). Eine gesetzlich zwingende Haftung, zum Beispiel für Vorsatz oder grobe Fahrlässigkeit, bleibt unberührt.
+
+Die Installation enthält außerdem Komponenten von Microsoft, für die eigene Bedingungen gelten (Teil 2 unten). Mit der Annahme stimmen Sie beiden Teilen zu. Diese Einleitung ist nur eine Zusammenfassung; verbindlich sind die folgenden englischen Texte.

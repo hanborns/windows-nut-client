@@ -1,0 +1,12 @@
+NUT CLIENT FOR WINDOWS
+
+Copyright 2026 Hanno Borns
+https://github.com/hanborns/windows-nut-client
+
+PLEASE READ BEFORE INSTALLING
+
+This program shuts down your PC automatically. It closes running programs forcibly, so unsaved work is lost. It may also fail to shut down the PC in time, for example because of wrong settings, a network fault, an unsuitable or worn-out UPS, or an error in the program. Test your setup, keep backups, and do not use the program where a failure could endanger people.
+
+The program is free of charge and licensed under the Apache License 2.0 (part 1 below). It is provided "as is", without warranty (section 7). Liability is excluded as far as the law permits (section 8); liability that cannot be excluded by law, for example for intent or gross negligence, remains unaffected.
+
+The installation also contains Microsoft components, to which Microsoft's own terms apply (part 2 below). By accepting, you agree to both parts. This introduction is only a summary; the texts below are binding.

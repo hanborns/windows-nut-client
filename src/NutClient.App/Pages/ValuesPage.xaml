@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="NutClient.App.Pages.ValuesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pages="using:NutClient.App.Pages">
+    <Grid MaxWidth="1000" Padding="24,24,24,0" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Uid="ValuesTitle" Style="{StaticResource PageTitleStyle}" />
+        <AutoSuggestBox
+            x:Name="Filter"
+            x:Uid="ValuesFilter"
+            Grid.Row="1"
+            MaxWidth="360"
+            HorizontalAlignment="Left"
+            MinWidth="260"
+            QueryIcon="Find"
+            TextChanged="OnFilterChanged" />
+        <ListView
+            x:Name="List"
+            x:Uid="ValuesList"
+            Grid.Row="2"
+            SelectionMode="None">
+            <ListView.ItemContainerStyle>
+                <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="pages:Variable">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="{x:Bind Name}"
+                            TextTrimming="CharacterEllipsis" />
+                        <TextBlock
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            IsTextSelectionEnabled="True"
+                            Text="{x:Bind Value, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <TextBlock
+            x:Name="EmptyText"
+            x:Uid="ValuesEmpty"
+            Grid.Row="2"
+            Margin="0,48,0,0"
+            HorizontalAlignment="Center"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+    </Grid>
+</Page>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NavOverview.Content" xml:space="preserve"><value>Overview</value></data>
+  <data name="NavValues.Content" xml:space="preserve"><value>All values</value></data>
+  <data name="NavEvents.Content" xml:space="preserve"><value>Events</value></data>
+  <data name="MenuOpen" xml:space="preserve"><value>Open NUT Client</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="TipCharge" xml:space="preserve"><value>Battery {0:P0}</value></data>
+  <data name="TipRuntime" xml:space="preserve"><value>Runtime about {0}</value></data>
+  <data name="About" xml:space="preserve"><value>about {0}</value></data>
+  <data name="DurationSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="DurationMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="DurationHours" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="Status_NoService" xml:space="preserve"><value>The NUT Client service is not running</value></data>
+  <data name="Status_NotConfigured" xml:space="preserve"><value>Not set up yet</value></data>
+  <data name="Status_ShuttingDown" xml:space="preserve"><value>Windows is shutting down</value></data>
+  <data name="Status_Fsd" xml:space="preserve"><value>The UPS server orders the shutdown</value></data>
+  <data name="Status_Low" xml:space="preserve"><value>UPS battery is low</value></data>
+  <data name="Status_Battery" xml:space="preserve"><value>Running on battery</value></data>
+  <data name="Status_Online" xml:space="preserve"><value>Running on mains power</value></data>
+  <data name="Status_Lost" xml:space="preserve"><value>No connection to the UPS</value></data>
+  <data name="Problem_Unreachable" xml:space="preserve"><value>The NUT server cannot be reached. Check the address, the port and the firewall of the server.</value></data>
+  <data name="Problem_Timeout" xml:space="preserve"><value>The NUT server does not answer.</value></data>
+  <data name="Problem_Tls" xml:space="preserve"><value>The encrypted connection failed. The certificate of the server may not be trusted.</value></data>
+  <data name="Problem_TlsNotSupported" xml:space="preserve"><value>The NUT server does not offer encryption.</value></data>
+  <data name="Problem_UnknownUps" xml:space="preserve"><value>The NUT server does not know a UPS with this name.</value></data>
+  <data name="Problem_AccessDenied" xml:space="preserve"><value>The NUT server denies access.</value></data>
+  <data name="Problem_DataStale" xml:space="preserve"><value>The NUT server has no current data from the UPS.</value></data>
+  <data name="Problem_DriverNotConnected" xml:space="preserve"><value>The UPS driver on the NUT server is not running.</value></data>
+  <data name="Problem_Protocol" xml:space="preserve"><value>The NUT server gave an unexpected answer.</value></data>
+  <data name="Reason_OnBattery" xml:space="preserve"><value>The power failed</value></data>
+  <data name="Reason_DelayElapsed" xml:space="preserve"><value>The delay after the power failure is over</value></data>
+  <data name="Reason_ForcedShutdown" xml:space="preserve"><value>The UPS server ordered the shutdown (FSD)</value></data>
+  <data name="Reason_BeforeForcedShutdown" xml:space="preserve"><value>The shutdown order (FSD) is expected soon</value></data>
+  <data name="Reason_LowBattery" xml:space="preserve"><value>The UPS battery is low</value></data>
+  <data name="Reason_ConnectionLost" xml:space="preserve"><value>The UPS server became unreachable during the power failure</value></data>
+  <data name="Event_ServiceStarted" xml:space="preserve"><value>Service started</value></data>
+  <data name="Event_ConfigurationChanged" xml:space="preserve"><value>Settings changed</value></data>
+  <data name="Event_PowerLost" xml:space="preserve"><value>Power failure – PC is running on UPS power</value></data>
+  <data name="Event_PowerRestored" xml:space="preserve"><value>Mains power is back</value></data>
+  <data name="Event_LowBattery" xml:space="preserve"><value>UPS battery is low</value></data>
+  <data name="Event_ForcedShutdown" xml:space="preserve"><value>The UPS server orders the shutdown</value></data>
+  <data name="Event_ConnectionLost" xml:space="preserve"><value>Connection to the UPS lost</value></data>
+  <data name="Event_ConnectionRestored" xml:space="preserve"><value>Connection to the UPS restored</value></data>
+  <data name="Event_LoginDenied" xml:space="preserve"><value>The NUT server rejects the user name or password</value></data>
+  <data name="Event_ReplaceBattery" xml:space="preserve"><value>The UPS battery should be replaced</value></data>
+  <data name="Event_ShutdownStarted" xml:space="preserve"><value>Windows is shutting down</value></data>
+  <data name="Event_ShutdownSimulated" xml:space="preserve"><value>Test mode: Windows would shut down now</value></data>
+  <data name="Event_ShutdownFailed" xml:space="preserve"><value>Windows could not be shut down</value></data>
+  <data name="EventUps" xml:space="preserve"><value>UPS: {0}</value></data>
+  <data name="Plan_Immediate" xml:space="preserve"><value>Shuts down after {0} on battery.</value></data>
+  <data name="Plan_Delay" xml:space="preserve"><value>Shuts down {0} after the power failure, unless the power comes back.</value></data>
+  <data name="Plan_Fsd" xml:space="preserve"><value>Shuts down as soon as the NUT server orders it (FSD).</value></data>
+  <data name="Plan_Before" xml:space="preserve"><value>Shuts down about {0} before the NUT server is expected to order it (FSD).</value></data>
+  <data name="Plan_After" xml:space="preserve"><value>Shuts down {0} after the NUT server ordered it (FSD).</value></data>
+  <data name="OverlayTitle" xml:space="preserve"><value>PC is running on UPS power</value></data>
+  <data name="OverlayShutdown" xml:space="preserve"><value>Shutting down in</value></data>
+  <data name="OverlayShutdownAbout" xml:space="preserve"><value>Expected shutdown in</value></data>
+  <data name="OverlayShutdownTest" xml:space="preserve"><value>Test mode – would shut down in</value></data>
+  <data name="OverlayRuntime" xml:space="preserve"><value>Battery lasts for</value></data>
+  <data name="OverlayOnBatterySince" xml:space="preserve"><value>On battery for</value></data>
+  <data name="OverlayBattery" xml:space="preserve"><value>{0:P0} · battery lasts about {1}</value></data>
+  <data name="OverlayNoData" xml:space="preserve"><value>No connection to the UPS – last known state</value></data>
+  <data name="OverlayCharge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Battery charge</value></data>
+  <data name="OverlayCollapse.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Minimize</value></data>
+  <data name="OverlayCollapse.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Minimize</value></data>
+  <data name="OverlayExpand.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Expand</value></data>
+  <data name="OverlayExpand.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Expand</value></data>
+  <data name="ServiceBar.Title" xml:space="preserve"><value>Service not running</value></data>
+  <data name="ServiceBar.Message" xml:space="preserve"><value>The PC is not protected against power failures. Start the “NUT Client” service or restart the PC.</value></data>
+  <data name="SetupBar.Title" xml:space="preserve"><value>Set up your UPS</value></data>
+  <data name="SetupBar.Message" xml:space="preserve"><value>Enter the NUT server that your UPS is connected to.</value></data>
+  <data name="SetupButton.Content" xml:space="preserve"><value>Open settings</value></data>
+  <data name="TestModeBar.Title" xml:space="preserve"><value>Test mode</value></data>
+  <data name="TestModeBar.Message" xml:space="preserve"><value>The PC will not shut down during a power failure.</value></data>
+  <data name="LoginBar.Title" xml:space="preserve"><value>Login rejected</value></data>
+  <data name="LoginBar.Message" xml:space="preserve"><value>The UPS is monitored, but the NUT server does not wait for this PC when it shuts down. Check user name and password.</value></data>
+  <data name="ProblemBar.Title" xml:space="preserve"><value>No connection to the UPS</value></data>
+  <data name="UpsPicker.Header" xml:space="preserve"><value>UPS</value></data>
+  <data name="TileCharge" xml:space="preserve"><value>Battery charge</value></data>
+  <data name="TileRuntime" xml:space="preserve"><value>Runtime on battery</value></data>
+  <data name="TileLoad" xml:space="preserve"><value>Load</value></data>
+  <data name="TileInput" xml:space="preserve"><value>Input voltage</value></data>
+  <data name="TileOutput" xml:space="preserve"><value>Output voltage</value></data>
+  <data name="TileBattery" xml:space="preserve"><value>Battery voltage</value></data>
+  <data name="OverviewPlanHeader.Text" xml:space="preserve"><value>When the power fails</value></data>
+  <data name="OverviewDeviceHeader.Text" xml:space="preserve"><value>Device</value></data>
+  <data name="Serial" xml:space="preserve"><value>Serial number {0}</value></data>
+  <data name="Encrypted" xml:space="preserve"><value>encrypted</value></data>
+  <data name="NotEncrypted" xml:space="preserve"><value>not encrypted</value></data>
+  <data name="Login_NotConfigured" xml:space="preserve"><value>not logged in</value></data>
+  <data name="Login_LoggedIn" xml:space="preserve"><value>logged in</value></data>
+  <data name="Login_Denied" xml:space="preserve"><value>login rejected</value></data>
+  <data name="OnBatteryFor" xml:space="preserve"><value>On battery for {0}</value></data>
+  <data name="ShutdownIn" xml:space="preserve"><value>shutdown in {0}</value></data>
+  <data name="ShutdownInAbout" xml:space="preserve"><value>expected shutdown in about {0}</value></data>
+  <data name="AllGood" xml:space="preserve"><value>Everything is fine</value></data>
+  <data name="ValuesTitle.Text" xml:space="preserve"><value>All values</value></data>
+  <data name="ValuesFilter.PlaceholderText" xml:space="preserve"><value>Filter</value></data>
+  <data name="ValuesFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Filter values</value></data>
+  <data name="ValuesList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Values of the UPS</value></data>
+  <data name="ValuesEmpty.Text" xml:space="preserve"><value>No values</value></data>
+  <data name="EventsTitle.Text" xml:space="preserve"><value>Events</value></data>
+  <data name="EventsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Events</value></data>
+  <data name="EventsEmpty.Text" xml:space="preserve"><value>No events yet</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="SectionConnection.Text" xml:space="preserve"><value>Connection</value></data>
+  <data name="HostCard.Header" xml:space="preserve"><value>NUT server</value></data>
+  <data name="HostCard.Description" xml:space="preserve"><value>Name or IP address</value></data>
+  <data name="HostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>NUT server</value></data>
+  <data name="PortCard.Header" xml:space="preserve"><value>Port</value></data>
+  <data name="PortCard.Description" xml:space="preserve"><value>Normally 3493</value></data>
+  <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Port</value></data>
+  <data name="UserCard.Header" xml:space="preserve"><value>User name</value></data>
+  <data name="UserCard.Description" xml:space="preserve"><value>From upsd.users on the server. With a login, the server waits for this PC before it switches off the UPS.</value></data>
+  <data name="UserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>User name</value></data>
+  <data name="PasswordCard.Header" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordCard.Description" xml:space="preserve"><value>Stored encrypted by the service</value></data>
+  <data name="PasswordInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordStored" xml:space="preserve"><value>Saved – type to change</value></data>
+  <data name="TlsCard.Header" xml:space="preserve"><value>Encryption</value></data>
+  <data name="TlsCard.Description" xml:space="preserve"><value>Without encryption the password is readable on the network</value></data>
+  <data name="TlsBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Encryption</value></data>
+  <data name="TlsAutomatic.Content" xml:space="preserve"><value>If available</value></data>
+  <data name="TlsOff.Content" xml:space="preserve"><value>Off</value></data>
+  <data name="TlsRequired.Content" xml:space="preserve"><value>Always</value></data>
+  <data name="TlsVerified.Content" xml:space="preserve"><value>Always, verify certificate</value></data>
+  <data name="UpsCard.Header" xml:space="preserve"><value>UPS name</value></data>
+  <data name="UpsCard.Description" xml:space="preserve"><value>The connection test suggests the names known to the server</value></data>
+  <data name="UpsBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>UPS name</value></data>
+  <data name="TestCard.Header" xml:space="preserve"><value>Test the connection</value></data>
+  <data name="TestCard.Description" xml:space="preserve"><value>Uses the values above without saving them</value></data>
+  <data name="TestButton.Content" xml:space="preserve"><value>Test</value></data>
+  <data name="TestOk" xml:space="preserve"><value>Connected. UPSes on the server: {0}</value></data>
+  <data name="TestOkNoLogin" xml:space="preserve"><value>Connected. UPSes on the server: {0}. The saved password was not tested; type it again to include it.</value></data>
+  <data name="TestChooseUps" xml:space="preserve"><value>Connected. Please choose a UPS name: {0}</value></data>
+  <data name="TestLoginDenied" xml:space="preserve"><value>Connected, but the server rejects the user name or password.</value></data>
+  <data name="SectionShutdown.Text" xml:space="preserve"><value>Shutdown</value></data>
+  <data name="ModeCard.Header" xml:space="preserve"><value>When to shut down</value></data>
+  <data name="ModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>When to shut down</value></data>
+  <data name="ModeImmediate.Content" xml:space="preserve"><value>Immediately</value></data>
+  <data name="ModeDelay.Content" xml:space="preserve"><value>After a fixed delay</value></data>
+  <data name="ModeFsd.Content" xml:space="preserve"><value>On FSD</value></data>
+  <data name="ModeOffset.Content" xml:space="preserve"><value>Before or after FSD</value></data>
+  <data name="DebounceCard.Header" xml:space="preserve"><value>Ignore short interruptions (seconds)</value></data>
+  <data name="DebounceBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ignore short interruptions, seconds</value></data>
+  <data name="DelayCard.Header" xml:space="preserve"><value>Delay after the power failure (seconds)</value></data>
+  <data name="DelayBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Delay in seconds</value></data>
+  <data name="OffsetCard.Header" xml:space="preserve"><value>Offset (seconds)</value></data>
+  <data name="OffsetBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Offset in seconds</value></data>
+  <data name="DirectionBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Before or after FSD</value></data>
+  <data name="DirectionBefore.Content" xml:space="preserve"><value>before FSD</value></data>
+  <data name="DirectionAfter.Content" xml:space="preserve"><value>after FSD</value></data>
+  <data name="HintBefore" xml:space="preserve"><value>The FSD is not announced, so the time is estimated from the runtime that the UPS reports. If the UPS reports none, the PC shuts down when the battery is low.</value></data>
+  <data name="HintAfter" xml:space="preserve"><value>Risk of a hard power cut: after an FSD the server normally waits only about 15 seconds (HOSTSYNC) and may then switch off the UPS.</value></data>
+  <data name="LostCard.Header" xml:space="preserve"><value>Server lost during a power failure (seconds)</value></data>
+  <data name="LostCard.Description" xml:space="preserve"><value>Shut down when the server cannot be reached for this long while on battery</value></data>
+  <data name="LostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Seconds without connection</value></data>
+  <data name="TestModeCard.Header" xml:space="preserve"><value>Test mode</value></data>
+  <data name="TestModeCard.Description" xml:space="preserve"><value>Only record the shutdown instead of performing it</value></data>
+  <data name="TestModeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Test mode</value></data>
+  <data name="Version" xml:space="preserve"><value>NUT Client {0}</value></data>
+  <data name="DiscardButton.Content" xml:space="preserve"><value>Discard</value></data>
+  <data name="SaveButtonText.Text" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Save, requires administrator approval</value></data>
+  <data name="InvalidHost" xml:space="preserve"><value>Enter a valid server name or IP address.</value></data>
+  <data name="InvalidUps" xml:space="preserve"><value>Enter the UPS name without spaces.</value></data>
+  <data name="SaveInvalid" xml:space="preserve"><value>Please check the values.</value></data>
+  <data name="Save_Saved" xml:space="preserve"><value>Settings saved</value></data>
+  <data name="Save_Cancelled" xml:space="preserve"><value>Not saved: administrator approval was declined.</value></data>
+  <data name="Save_AccessDenied" xml:space="preserve"><value>Only administrators can change the settings.</value></data>
+  <data name="Save_Invalid" xml:space="preserve"><value>The service rejected the settings. Please check the values.</value></data>
+  <data name="Save_Failed" xml:space="preserve"><value>The settings could not be saved.</value></data>
+  <data name="SectionAbout.Text" xml:space="preserve"><value>About</value></data>
+  <data name="RepositoryCard.Header" xml:space="preserve"><value>Project on GitHub</value></data>
+  <data name="AuthorCard.Header" xml:space="preserve"><value>Author</value></data>
+  <data name="IssuesCard.Header" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="IssuesCard.Description" xml:space="preserve"><value>Opens the issue list on GitHub</value></data>
+  <data name="LicenseCard.Header" xml:space="preserve"><value>License</value></data>
+  <data name="LicenseCard.Description" xml:space="preserve"><value>Open source under the Apache License 2.0. Without warranty; liability is excluded as far as the law permits.</value></data>
+  <data name="NoticesCard.Header" xml:space="preserve"><value>Third-party components</value></data>
+  <data name="NoticesCard.Description" xml:space="preserve"><value>Licenses of the libraries in use</value></data>
+</root>

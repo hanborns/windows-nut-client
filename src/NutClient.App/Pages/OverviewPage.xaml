@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="NutClient.App.Pages.OverviewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pages="using:NutClient.App.Pages">
+    <ScrollViewer>
+        <StackPanel
+            MaxWidth="1000"
+            Padding="24"
+            Spacing="12">
+            <InfoBar
+                x:Name="ServiceBar"
+                x:Uid="ServiceBar"
+                IsClosable="False"
+                Severity="Error" />
+            <InfoBar
+                x:Name="SetupBar"
+                x:Uid="SetupBar"
+                IsClosable="False"
+                Severity="Informational">
+                <InfoBar.ActionButton>
+                    <Button x:Uid="SetupButton" Click="OnSetupClick" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+            <InfoBar
+                x:Name="TestModeBar"
+                x:Uid="TestModeBar"
+                IsClosable="False"
+                Severity="Warning" />
+            <InfoBar
+                x:Name="LoginBar"
+                x:Uid="LoginBar"
+                IsClosable="False"
+                Severity="Warning" />
+            <InfoBar
+                x:Name="ProblemBar"
+                x:Uid="ProblemBar"
+                IsClosable="False"
+                Severity="Error" />
+
+            <StackPanel x:Name="Body" Spacing="12">
+                <ComboBox
+                    x:Name="UpsPicker"
+                    x:Uid="UpsPicker"
+                    MinWidth="240"
+                    SelectionChanged="OnUpsSelected"
+                    Visibility="Collapsed" />
+
+                <Border Style="{StaticResource CardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            x:Name="StatusIcon"
+                            AutomationProperties.AccessibilityView="Raw"
+                            FontSize="36" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock
+                                x:Name="StatusText"
+                                AutomationProperties.LiveSetting="Polite"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                x:Name="StatusDetail"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <ItemsRepeater x:Name="Tiles">
+                    <ItemsRepeater.Layout>
+                        <UniformGridLayout
+                            ItemsStretch="Fill"
+                            MinColumnSpacing="12"
+                            MinItemWidth="200"
+                            MinRowSpacing="12" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="pages:Tile">
+                            <Border MinHeight="104" Style="{StaticResource CardStyle}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Style="{StaticResource SecondaryTextStyle}" Text="{x:Bind Label}" />
+                                    <TextBlock
+                                        Style="{ThemeResource SubtitleTextBlockStyle}"
+                                        Text="{x:Bind Value, Mode=OneWay}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <ProgressBar
+                                        Margin="0,6,0,0"
+                                        AutomationProperties.Name="{x:Bind Label}"
+                                        Visibility="{x:Bind BarVisibility}"
+                                        Value="{x:Bind Percent, Mode=OneWay}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Uid="OverviewPlanHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Name="PlanText" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Uid="OverviewDeviceHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            x:Name="DeviceText"
+                            IsTextSelectionEnabled="True"
+                            TextWrapping="Wrap" />
+                        <TextBlock x:Name="ServerText" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
