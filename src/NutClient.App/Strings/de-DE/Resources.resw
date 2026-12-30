@@ -86,6 +86,8 @@
   <data name="TileCharge" xml:space="preserve"><value>Akkuladung</value></data>
   <data name="TileRuntime" xml:space="preserve"><value>Laufzeit im Akkubetrieb</value></data>
   <data name="TileLoad" xml:space="preserve"><value>Auslastung</value></data>
+  <data name="TilePower" xml:space="preserve"><value>Aktuelle Leistung</value></data>
+  <data name="CalculatedValue" xml:space="preserve"><value>ca. {0}</value></data>
   <data name="TileInput" xml:space="preserve"><value>Eingangsspannung</value></data>
   <data name="TileOutput" xml:space="preserve"><value>Ausgangsspannung</value></data>
   <data name="TileBattery" xml:space="preserve"><value>Akkuspannung</value></data>

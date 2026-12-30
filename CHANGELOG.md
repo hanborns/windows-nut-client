@@ -2,6 +2,11 @@
 
 The section of a version becomes its release notes on GitHub. A version without a section cannot be released.
 
+## 0.1.3
+
+### New
+- The overview shows the current power next to the load. If the UPS does not measure watts, the app shows volt-amperes (VA), or a value calculated from the load and the nominal power, marked with "approx.".
+
 ## 0.1.2
 
 ### New

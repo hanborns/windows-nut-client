@@ -33,6 +33,7 @@ public sealed partial class OverviewPage : Page
     private readonly Tile _charge = new(Texts.Get("TileCharge"), true);
     private readonly Tile _runtime = new(Texts.Get("TileRuntime"), false);
     private readonly Tile _load = new(Texts.Get("TileLoad"), true);
+    private readonly Tile _power = new(Texts.Get("TilePower"), true);
     private readonly Tile _input = new(Texts.Get("TileInput"), false);
     private readonly Tile _output = new(Texts.Get("TileOutput"), false);
     private readonly Tile _battery = new(Texts.Get("TileBattery"), false);
@@ -41,7 +42,7 @@ public sealed partial class OverviewPage : Page
     public OverviewPage()
     {
         InitializeComponent();
-        Tiles.ItemsSource = new[] { _charge, _runtime, _load, _input, _output, _battery };
+        Tiles.ItemsSource = new[] { _charge, _runtime, _load, _power, _input, _output, _battery };
         Loaded += (_, _) =>
         {
             App.Current.State.Changed += Refresh;
@@ -83,6 +84,9 @@ public sealed partial class OverviewPage : Page
         _charge.Set(Number(reading.Charge, "0", "%"), reading.Charge ?? 0);
         _runtime.Set(reading.RuntimeSeconds is { } r ? Texts.Duration(r) : null);
         _load.Set(Number(reading.Number("ups.load"), "0", "%"), reading.Number("ups.load") ?? 0);
+        var power = reading.Power;
+        var watts = Number(power?.Value, "0", power?.Unit ?? "");
+        _power.Set(power is { Calculated: true } ? Texts.Format("CalculatedValue", watts!) : watts, power?.Percent ?? 0);
         _input.Set(Number(reading.Number("input.voltage"), "0.#", "V"));
         _output.Set(Number(reading.Number("output.voltage"), "0.#", "V"));
         _battery.Set(Number(reading.Number("battery.voltage"), "0.#", "V"));

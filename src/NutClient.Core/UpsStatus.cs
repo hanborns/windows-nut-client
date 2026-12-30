@@ -32,6 +32,32 @@ public sealed class UpsReading
         && double.IsFinite(value) ? value : null;
 
     /// <summary>
+    /// The power the UPS delivers. Not every UPS measures it, so in this order: measured watts, measured volt-amperes,
+    /// watts or volt-amperes calculated from the load. Null when the UPS reports none of them.
+    /// </summary>
+    public PowerReading? Power
+    {
+        get
+        {
+            var load = Number("ups.load") is >= 0 and { } l ? l : (double?)null;
+            return Measured("ups.realpower", "W") ?? Measured("ups.power", "VA")
+                ?? Calculated("ups.realpower.nominal", "W") ?? Calculated("ups.power.nominal", "VA");
+
+            // Some drivers report a constant 0 for a value the UPS does not measure.
+            PowerReading? Measured(string name, string unit)
+            {
+                if (Number(name) is not (>= 0 and { } value) || (value == 0 && load > 0)) return null;
+                var percent = Number(name + ".nominal") is > 0 and { } nominal ? value / nominal * 100 : load;
+                return new(value, unit, percent, false);
+            }
+
+            PowerReading? Calculated(string name, string unit) =>
+                load is { } percent && Number(name) is > 0 and { } nominal
+                    ? new(nominal * percent / 100, unit, percent, true) : null;
+        }
+    }
+
+    /// <summary>
     /// Estimated seconds until the UPS reports a low battery, which is when the primary normally issues the FSD.
     /// Null when the UPS does not report a runtime.
     /// </summary>
@@ -47,3 +73,6 @@ public sealed class UpsReading
         }
     }
 }
+
+/// <summary>Power in W or VA. Percent is the share of the nominal power, null when unknown.</summary>
+public sealed record PowerReading(double Value, string Unit, double? Percent, bool Calculated);
