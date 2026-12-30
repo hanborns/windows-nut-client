@@ -47,6 +47,7 @@ jobs:
 
       # CodeQL itself only reports; this turns findings of high or critical severity (CVSS 7 and above) into a failure.
       - name: Fail on serious findings
+        shell: bash # with pipefail, unlike the default
         run: |
           jq -r '.runs[] | ([.tool.driver, .tool.extensions[]?] | map(.rules[]?) | map({(.id): (.properties["security-severity"] // "0")}) | add) as $rules
             | .results[] | ($rules[.ruleId // .rule.id] // "0") as $severity

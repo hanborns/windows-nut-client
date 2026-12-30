@@ -4,6 +4,7 @@ param([Parameter(Mandatory)][string[]]$Path)
 $ErrorActionPreference = 'Stop'
 
 $tool = Get-ChildItem "$env:ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe" -ErrorAction SilentlyContinue |
+    Where-Object { $_.Directory.Name -match '^\d+(\.\d+){3}-' } |
     Sort-Object { [version]($_.Directory.Name -replace '-.*') } | Select-Object -Last 1 -ExpandProperty FullName
 if (-not $tool) { $tool = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" }
 
