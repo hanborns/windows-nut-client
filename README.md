@@ -14,6 +14,8 @@ Download the installer from the [releases](https://github.com/hanborns/windows-n
 It is not signed yet, so Windows SmartScreen may show a warning.
 For a first try, switch on *Test mode* in the settings: the PC then only logs the shutdown.
 
+Every release after 0.1.0 can be checked for its origin: `gh attestation verify NutClient-VERSION-setup.exe --repo hanborns/windows-nut-client`
+
 ## When the PC shuts down
 
 | Mode | Shutdown |
@@ -56,7 +58,8 @@ dotnet run --project src/NutClient.App -- --pipe NutClient.Dev
 1. Raise `Version` in `Directory.Build.props`, commit and push.
 2. `git tag v0.2.0` and `git push origin v0.2.0`, with the same version.
 
-GitHub Actions then tests, builds the installer and publishes it as a release. Every push to `main` is built as well;
+GitHub Actions then tests, builds the installer and publishes it as a release. There is no release if CodeQL finds a serious
+security problem, a NuGet package has a known serious vulnerability, or Microsoft Defender detects something in the result. Every push to `main` is built as well;
 its installer is attached to the workflow run.
 
 ### Adding a language

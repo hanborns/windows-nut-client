@@ -12,5 +12,13 @@
     <LangVersion>latest</LangVersion>
     <InvariantTimezone>false</InvariantTimezone>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Reports packages with known vulnerabilities, including indirect ones. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+  </PropertyGroup>
+  <!-- On GitHub (CI=true), a high or critical one or an unavailable vulnerability list stops the build and so the release. -->
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <WarningsAsErrors>$(WarningsAsErrors);NU1900;NU1903;NU1904;NU1905</WarningsAsErrors>
   </PropertyGroup>
 </Project>
