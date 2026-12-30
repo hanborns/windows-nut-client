@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>NUT Client</Product>
     <Company>Hanno Borns</Company>
     <Authors>Hanno Borns</Authors>
