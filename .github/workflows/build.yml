@@ -46,6 +46,7 @@ jobs:
           output: sarif
 
       # CodeQL itself only reports; this turns findings of high or critical severity (CVSS 7 and above) into a failure.
+      # tests/ and tools/ are not shipped: findings there are listed but do not block.
       - name: Fail on serious findings
         shell: bash # with pipefail, unlike the default
         run: |
@@ -53,7 +54,7 @@ jobs:
             | .results[] | ($rules[.ruleId // .rule.id] // "0") as $severity
             | [$severity, (.ruleId // .rule.id), "\(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)", .message.text] | @tsv' \
             sarif/*.sarif | sort -rn | tee findings.tsv
-          awk -F'\t' '$1 >= 7 { bad = 1 } END { exit bad }' findings.tsv
+          awk -F'\t' '$1 >= 7 && $3 !~ /^(tests|tools)\// { bad = 1 } END { exit bad }' findings.tsv
 
   build:
     runs-on: windows-2025

@@ -4,6 +4,10 @@ updates:
     directories: ['/src/*', '/tests/*', '/tools/*']
     schedule:
       interval: monthly
+    # Major versions belong to a new .NET version and are raised by hand.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
       nuget:
         patterns: ['*']
