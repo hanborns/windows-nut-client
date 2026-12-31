@@ -67,7 +67,11 @@ public sealed partial class OverlayWindow : Window
         var reading = new UpsReading(ups.Variables);
         var plan = state.Snapshot.Plan;
 
-        SetText(TitleText, Texts.Get(ups.ForcedShutdown ? "Status_Fsd" : ups.LowBattery ? "Status_Low" : "OverlayTitle"));
+        var warnOnly = state.Config.WarnOnly;
+        CloseButton.Visibility = warnOnly ? Visibility.Visible : Visibility.Collapsed;
+
+        SetText(TitleText, Texts.Get(ups.ForcedShutdown ? "Status_Fsd" : ups.LowBattery ? "Status_Low"
+            : warnOnly ? "OverlayTitleLaptop" : "OverlayTitle"));
 
         string label, time;
         if (plan.Initiated)
@@ -97,7 +101,7 @@ public sealed partial class OverlayWindow : Window
         ChargeBar.Visibility = reading.Charge is null ? Visibility.Collapsed : Visibility.Visible;
         ChargeBar.Value = reading.Charge ?? 0;
         var battery = ups.Connection == ConnectionState.Lost ? Texts.Get("OverlayNoData")
-            : reading is { Charge: { } c, RuntimeSeconds: { } r } ? Texts.Format("OverlayBattery", c / 100, Texts.Duration(r))
+            : reading is { Charge: { } c, RuntimeSeconds: { } r } && !warnOnly ? Texts.Format("OverlayBattery", c / 100, Texts.Duration(r))
             : reading.Charge is { } only ? Texts.Format("TipCharge", only / 100)
             : "";
         SetText(BatteryText, battery);
@@ -141,6 +145,9 @@ public sealed partial class OverlayWindow : Window
         CompactView.Visibility = _compact ? Visibility.Visible : Visibility.Collapsed;
         UpdateSize();
     }
+
+    // Not from within the click: this closes the window.
+    private void OnCloseClick(object sender, RoutedEventArgs e) => DispatcherQueue.TryEnqueue(App.Current.DismissOverlay);
 
     private void OnPointerPressed(object sender, PointerRoutedEventArgs e)
     {

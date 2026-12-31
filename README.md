@@ -31,6 +31,15 @@ In the FSD modes a low battery first gives the server 15 seconds to send the FSD
 An offset *after* FSD is risky: the primary waits only `HOSTSYNC` (default 15 s) before it may switch off the UPS.
 Programs are closed forcibly, because a dialog about unsaved work must not hold up the shutdown.
 
+### Laptops
+
+In *Laptop mode* a PC with its own battery only warns about a power failure and never shuts down, not even on FSD.
+It reads the UPS data without logging in, so the primary does not wait for it. User name and password are not needed then.
+A lost connection is only reported during a power failure, so the client stays quiet on the road.
+
+With *Shut down despite the built-in battery* the laptop shuts down as described above. This includes a connection that drops
+during a power failure, for example because you take the laptop with you.
+
 ## Windows event log
 
 The service writes every event to *Windows Logs > Application* with the source `NutClient`, e.g. for monitoring tools:

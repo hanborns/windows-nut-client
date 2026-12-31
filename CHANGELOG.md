@@ -2,6 +2,16 @@
 
 The section of a version becomes its release notes on GitHub. A version without a section cannot be released.
 
+## 0.2.0
+
+### New
+- Laptop mode for devices with their own battery: a power failure only triggers warnings and the overlay with the remaining runtime of the UPS, but never a shutdown, not even on FSD. The laptop then only reads the UPS data and does not log in, so the NUT server does not wait for it.
+- *Shut down despite the built-in battery* makes a laptop shut down like any other PC.
+- In laptop mode, a lost connection is only reported during a power failure, so there are no notifications on the road. It is still listed in the events.
+- A laptop that only warns can hide the overlay; it returns when the UPS battery runs low or the server orders the shutdown.
+
+Laptop mode is off by default. Existing installations behave as before.
+
 ## 0.1.3
 
 ### New

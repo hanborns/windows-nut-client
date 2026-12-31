@@ -21,7 +21,14 @@ public enum ConnectionProblem
     Protocol,
 }
 
-public enum LoginState { NotConfigured, LoggedIn, Denied }
+public enum LoginState
+{
+    NotConfigured,
+    LoggedIn,
+    Denied,
+    /// <summary>Deliberately not logged in, because this PC only warns and the server need not wait for it.</summary>
+    ReadOnly,
+}
 
 public sealed record UpsSnapshot
 {

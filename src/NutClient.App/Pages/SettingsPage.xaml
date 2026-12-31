@@ -107,6 +107,23 @@
                 <InfoBar x:Name="TestResult" />
 
                 <TextBlock x:Uid="SectionShutdown" Style="{StaticResource SectionHeaderStyle}" />
+                <controls:SettingsExpander x:Name="LaptopCard" x:Uid="LaptopCard">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <FontIcon Glyph="&#xE7F8;" />
+                    </controls:SettingsExpander.HeaderIcon>
+                    <ToggleSwitch
+                        x:Name="LaptopSwitch"
+                        x:Uid="LaptopSwitch"
+                        Toggled="OnLaptopToggled" />
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard x:Name="LaptopShutdownCard" x:Uid="LaptopShutdownCard">
+                            <ToggleSwitch
+                                x:Name="LaptopShutdownSwitch"
+                                x:Uid="LaptopShutdownSwitch"
+                                Toggled="OnEdited" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
                 <controls:SettingsCard x:Name="ModeCard" x:Uid="ModeCard">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE7E8;" />
@@ -170,7 +187,7 @@
                 <InfoBar
                     x:Name="OffsetHint"
                     IsClosable="False" />
-                <controls:SettingsCard x:Uid="LostCard">
+                <controls:SettingsCard x:Name="LostCard" x:Uid="LostCard">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xF384;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -184,7 +201,7 @@
                         ValueChanged="OnNumberEdited"
                         Value="30" />
                 </controls:SettingsCard>
-                <controls:SettingsCard x:Uid="TestModeCard">
+                <controls:SettingsCard x:Name="TestModeCard" x:Uid="TestModeCard">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE7BA;" />
                     </controls:SettingsCard.HeaderIcon>

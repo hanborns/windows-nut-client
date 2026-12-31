@@ -92,6 +92,46 @@ public sealed class ServiceTests : IDisposable
         Assert.Equal(0, _shutdown.Count);
     }
 
+    [Theory]
+    [InlineData(ShutdownMode.Immediate)]
+    [InlineData(ShutdownMode.Fsd)]
+    public async Task Laptop_mode_only_warns(ShutdownMode mode)
+    {
+        _ups.Variables["ups.status"] = "FSD OB LB";
+        var shutdown = new ShutdownConfig { Mode = mode, DebounceSeconds = 0, ConnectionLostSeconds = 5 };
+        _store.Save(Config(shutdown) with { LaptopMode = true });
+        await _supervisor.StartAsync(default);
+        await Until(() => Happened(EventKind.PowerLost) && Happened(EventKind.ForcedShutdown));
+        Assert.Equal(LoginState.ReadOnly, _supervisor.Snapshot().Ups[0].Login);
+        Assert.Equal(0, _ups.Logins);
+
+        // Losing the server while on battery must not shut it down either.
+        _ups.Dispose();
+        await Until(() => Happened(EventKind.ConnectionLost), 30);
+        Assert.Null(_supervisor.Snapshot().Plan.SecondsLeft);
+        Assert.Equal(0, _shutdown.Count);
+        Assert.False(Happened(EventKind.ShutdownStarted) || Happened(EventKind.ShutdownSimulated));
+    }
+
+    [Fact]
+    public async Task Laptop_shuts_down_when_asked_to()
+    {
+        _ups.Variables["ups.status"] = "FSD OB LB";
+        _store.Save(Config(new()) with { LaptopMode = true, LaptopShutdown = true });
+        await _supervisor.StartAsync(default);
+        await Until(() => _shutdown.Count == 1);
+        Assert.Equal(LoginState.LoggedIn, _supervisor.Snapshot().Ups[0].Login);
+    }
+
+    [Fact]
+    public void Laptop_settings_are_stored()
+    {
+        _store.Save(Config(new()) with { LaptopMode = true, LaptopShutdown = true });
+        var config = new ConfigStore(_directory, NullLogger<ConfigStore>.Instance).Current;
+        Assert.True(config is { LaptopMode: true, LaptopShutdown: true, WarnOnly: false });
+        Assert.DoesNotContain("WarnOnly", File.ReadAllText(_directory.PathOf("config.json")));
+    }
+
     [Fact]
     public async Task Wrong_password_keeps_monitoring()
     {

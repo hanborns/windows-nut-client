@@ -10,7 +10,7 @@
   <data name="MenuOpen" xml:space="preserve"><value>Open NUT Client</value></data>
   <data name="MenuSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="MenuExit" xml:space="preserve"><value>Exit</value></data>
-  <data name="TipCharge" xml:space="preserve"><value>Battery {0:P0}</value></data>
+  <data name="TipCharge" xml:space="preserve"><value>UPS battery {0:P0}</value></data>
   <data name="TipRuntime" xml:space="preserve"><value>Runtime about {0}</value></data>
   <data name="About" xml:space="preserve"><value>about {0}</value></data>
   <data name="DurationSeconds" xml:space="preserve"><value>{0} s</value></data>
@@ -59,17 +59,21 @@
   <data name="Plan_Fsd" xml:space="preserve"><value>Shuts down as soon as the NUT server orders it (FSD).</value></data>
   <data name="Plan_Before" xml:space="preserve"><value>Shuts down about {0} before the NUT server is expected to order it (FSD).</value></data>
   <data name="Plan_After" xml:space="preserve"><value>Shuts down {0} after the NUT server ordered it (FSD).</value></data>
+  <data name="Plan_WarnOnly" xml:space="preserve"><value>This laptop only warns and does not shut down.</value></data>
   <data name="OverlayTitle" xml:space="preserve"><value>PC is running on UPS power</value></data>
+  <data name="OverlayTitleLaptop" xml:space="preserve"><value>Power failure – UPS is on battery</value></data>
   <data name="OverlayShutdown" xml:space="preserve"><value>Shutting down in</value></data>
   <data name="OverlayShutdownAbout" xml:space="preserve"><value>Expected shutdown in</value></data>
   <data name="OverlayShutdownTest" xml:space="preserve"><value>Test mode – would shut down in</value></data>
-  <data name="OverlayRuntime" xml:space="preserve"><value>Battery lasts for</value></data>
+  <data name="OverlayRuntime" xml:space="preserve"><value>UPS battery lasts for</value></data>
   <data name="OverlayOnBatterySince" xml:space="preserve"><value>On battery for</value></data>
   <data name="OverlayBattery" xml:space="preserve"><value>{0:P0} · battery lasts about {1}</value></data>
   <data name="OverlayNoData" xml:space="preserve"><value>No connection to the UPS – last known state</value></data>
   <data name="OverlayCharge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Battery charge</value></data>
   <data name="OverlayCollapse.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Minimize</value></data>
   <data name="OverlayCollapse.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Minimize</value></data>
+  <data name="OverlayClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hide until the next warning</value></data>
+  <data name="OverlayClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hide until the next warning</value></data>
   <data name="OverlayExpand.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Expand</value></data>
   <data name="OverlayExpand.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Expand</value></data>
   <data name="ServiceBar.Title" xml:space="preserve"><value>Service not running</value></data>
@@ -99,6 +103,7 @@
   <data name="Login_NotConfigured" xml:space="preserve"><value>not logged in</value></data>
   <data name="Login_LoggedIn" xml:space="preserve"><value>logged in</value></data>
   <data name="Login_Denied" xml:space="preserve"><value>login rejected</value></data>
+  <data name="Login_ReadOnly" xml:space="preserve"><value>read only</value></data>
   <data name="OnBatteryFor" xml:space="preserve"><value>On battery for {0}</value></data>
   <data name="ShutdownIn" xml:space="preserve"><value>shutdown in {0}</value></data>
   <data name="ShutdownInAbout" xml:space="preserve"><value>expected shutdown in about {0}</value></data>
@@ -144,6 +149,13 @@
   <data name="TestChooseUps" xml:space="preserve"><value>Connected. Please choose a UPS name: {0}</value></data>
   <data name="TestLoginDenied" xml:space="preserve"><value>Connected, but the server rejects the user name or password.</value></data>
   <data name="SectionShutdown.Text" xml:space="preserve"><value>Shutdown</value></data>
+  <data name="LaptopCard.Header" xml:space="preserve"><value>Laptop mode</value></data>
+  <data name="LaptopDescription" xml:space="preserve"><value>Only warn, do not shut down. No message appears when the server is out of reach on the road.</value></data>
+  <data name="LaptopSuggestion" xml:space="preserve"><value>This device seems to have its own battery. In laptop mode it only warns about a power failure instead of shutting down.</value></data>
+  <data name="LaptopSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Laptop mode</value></data>
+  <data name="LaptopShutdownCard.Header" xml:space="preserve"><value>Shut down despite the built-in battery</value></data>
+  <data name="LaptopShutdownCard.Description" xml:space="preserve"><value>The settings below apply. The laptop also shuts down when the connection drops during a power failure, for example because you take it with you.</value></data>
+  <data name="LaptopShutdownSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Shut down despite the built-in battery</value></data>
   <data name="ModeCard.Header" xml:space="preserve"><value>When to shut down</value></data>
   <data name="ModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>When to shut down</value></data>
   <data name="ModeImmediate.Content" xml:space="preserve"><value>Immediately</value></data>

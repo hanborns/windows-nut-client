@@ -10,6 +10,7 @@ public sealed partial class App : Application
     private TrayIcon? _tray;
     private OverlayWindow? _overlay;
     private MainWindow? _window;
+    private int _dismissedLevel;
 
     public App(bool startHidden, string? theme)
     {
@@ -44,7 +45,9 @@ public sealed partial class App : Application
     private void OnStateChanged()
     {
         _tray?.Update(State);
-        if (State.OutageActive)
+        if (!State.OutageActive) _dismissedLevel = 0;
+        // Only a PC that does not shut down may hide the card, and it returns when things get worse.
+        if (State.OutageActive && !(State.Config.WarnOnly && (State.OutageStale || State.OutageLevel <= _dismissedLevel)))
         {
             _overlay ??= new OverlayWindow();
             _overlay.ShowOverlay();
@@ -54,6 +57,12 @@ public sealed partial class App : Application
             _overlay.Close();
             _overlay = null;
         }
+    }
+
+    public void DismissOverlay()
+    {
+        _dismissedLevel = State.OutageLevel;
+        OnStateChanged();
     }
 
     public void ShowMainWindow(string? page = null)

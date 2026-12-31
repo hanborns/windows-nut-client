@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace NutClient.Core;
 
 public enum TlsMode
@@ -71,6 +73,16 @@ public sealed record ClientConfig
 
     /// <summary>Only log the shutdown instead of performing it.</summary>
     public bool TestMode { get; set; }
+
+    /// <summary>The PC has its own battery: only warn, and stay quiet when the server is out of reach on the road.</summary>
+    public bool LaptopMode { get; set; }
+
+    /// <summary>Shut down like any other PC even in <see cref="LaptopMode"/>.</summary>
+    public bool LaptopShutdown { get; set; }
+
+    /// <summary>Nothing shuts this PC down, not even an FSD.</summary>
+    [JsonIgnore]
+    public bool WarnOnly => LaptopMode && !LaptopShutdown;
 
     public static bool IsValidHost(string host) =>
         host.Length is > 0 and <= 255 && Uri.CheckHostName(host) != UriHostNameType.Unknown;

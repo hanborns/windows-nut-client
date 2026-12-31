@@ -5,8 +5,10 @@ using NutClient.Core;
 namespace NutClient.Service;
 
 /// <summary>Keeps the connection to one UPS alive and polls it.</summary>
+/// <param name="readOnly">Do not log in: the server would wait for this PC before it switches off the UPS.</param>
 /// <param name="sync">Guards the state of all monitors.</param>
-public sealed class UpsMonitor(UpsConfig config, Func<TimeSpan> clock, object sync, Action<EventKind, string> report, Action changed)
+public sealed class UpsMonitor(
+    UpsConfig config, bool readOnly, Func<TimeSpan> clock, object sync, Action<EventKind, string> report, Action changed)
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan PollOnline = TimeSpan.FromSeconds(5);
@@ -112,6 +114,7 @@ public sealed class UpsMonitor(UpsConfig config, Func<TimeSpan> clock, object sy
 
     private async Task<LoginState> LoginAsync(NutConnection connection, CancellationToken ct)
     {
+        if (readOnly) return LoginState.ReadOnly;
         if (config.Username.Length == 0) return LoginState.NotConfigured;
         try
         {

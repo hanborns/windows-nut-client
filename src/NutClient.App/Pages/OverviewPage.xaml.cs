@@ -56,7 +56,7 @@ public sealed partial class OverviewPage : Page
         var state = App.Current.State;
         Open(ServiceBar, state.Contacted && !state.ServiceAvailable);
         Open(SetupBar, state.ServiceAvailable && !state.Configured);
-        Open(TestModeBar, state.ServiceAvailable && state.Configured && state.Config.TestMode);
+        Open(TestModeBar, state.ServiceAvailable && state.Configured && state.Config is { TestMode: true, WarnOnly: false });
 
         UpdatePicker(state);
         var ups = state.Snapshot.Ups.FirstOrDefault(u => u.Id == _selectedId) ?? state.PrimaryUps;
@@ -91,7 +91,7 @@ public sealed partial class OverviewPage : Page
         _output.Set(Number(reading.Number("output.voltage"), "0.#", "V"));
         _battery.Set(Number(reading.Number("battery.voltage"), "0.#", "V"));
 
-        SetText(PlanText, Texts.Plan(state.Config.Shutdown));
+        SetText(PlanText, Texts.Plan(state.Config));
 
         string? Variable(params string[] names) => names.Select(n => ups.Variables.GetValueOrDefault(n)?.Trim()).FirstOrDefault(v => !string.IsNullOrEmpty(v));
         var device = string.Join(" ", new[] { Variable("ups.mfr", "device.mfr"), Variable("ups.model", "device.model") }.Where(v => v is not null));

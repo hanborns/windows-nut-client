@@ -50,18 +50,31 @@
                 AutomationProperties.LiveSetting="Assertive"
                 Style="{ThemeResource BodyStrongTextBlockStyle}"
                 TextWrapping="Wrap" />
-            <Button
-                x:Name="CollapseButton"
-                x:Uid="OverlayCollapse"
-                Grid.Column="2"
-                Width="32"
-                Height="32"
-                Padding="0"
-                Background="Transparent"
-                BorderThickness="0"
-                Click="OnToggleClick">
-                <FontIcon FontSize="12" Glyph="&#xE921;" />
-            </Button>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button
+                    x:Name="CollapseButton"
+                    x:Uid="OverlayCollapse"
+                    Width="32"
+                    Height="32"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="OnToggleClick">
+                    <FontIcon FontSize="12" Glyph="&#xE921;" />
+                </Button>
+                <Button
+                    x:Name="CloseButton"
+                    x:Uid="OverlayClose"
+                    Width="32"
+                    Height="32"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Visibility="Collapsed"
+                    Click="OnCloseClick">
+                    <FontIcon FontSize="12" Glyph="&#xE8BB;" />
+                </Button>
+            </StackPanel>
 
             <StackPanel
                 Grid.Row="1"

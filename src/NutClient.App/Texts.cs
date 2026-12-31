@@ -63,7 +63,10 @@ public static class Texts
         };
     }
 
-    /// <summary>What will happen on a power failure with these settings.</summary>
+    /// <summary>What will happen on a power failure with this configuration.</summary>
+    public static string Plan(ClientConfig config) => config.WarnOnly ? Get("Plan_WarnOnly") : Plan(config.Shutdown);
+
+    /// <summary>When the PC shuts down with these settings.</summary>
     public static string Plan(ShutdownConfig s) => s.Mode switch
     {
         ShutdownMode.Immediate => Format("Plan_Immediate", Duration(s.DebounceSeconds)),

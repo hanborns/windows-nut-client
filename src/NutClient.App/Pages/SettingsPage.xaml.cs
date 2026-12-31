@@ -3,6 +3,7 @@ using System.Security.Authentication;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using NutClient.Core;
+using Windows.System.Power;
 
 namespace NutClient.App.Pages;
 
@@ -60,6 +61,8 @@ public sealed partial class SettingsPage : Page
         DirectionBox.SelectedIndex = s.FsdOffsetSeconds > 0 ? 1 : 0;
         LostBox.Value = s.ConnectionLostSeconds;
         TestModeSwitch.IsOn = config.TestMode;
+        LaptopSwitch.IsOn = LaptopCard.IsExpanded = config.LaptopMode;
+        LaptopShutdownSwitch.IsOn = config.LaptopShutdown;
 
         _dirty = false;
         // TextChanged and friends arrive later than the assignment.
@@ -69,6 +72,13 @@ public sealed partial class SettingsPage : Page
             UpdateState();
         });
         UpdateState();
+    }
+
+    private void OnLaptopToggled(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        LaptopCard.IsExpanded = LaptopSwitch.IsOn;
+        Edited();
     }
 
     private void OnEdited(object sender, object e) => Edited();
@@ -98,6 +108,14 @@ public sealed partial class SettingsPage : Page
         OffsetHint.IsOpen = mode == ShutdownMode.FsdOffset;
         OffsetHint.Severity = after ? InfoBarSeverity.Warning : InfoBarSeverity.Informational;
         OffsetHint.Message = Texts.Get(after ? "HintAfter" : "HintBefore");
+        LaptopShutdownCard.IsEnabled = LaptopSwitch.IsOn;
+        // Only a suggestion: a UPS on the USB port of a desktop PC looks like a battery, too.
+        LaptopCard.Description = Texts.Get(!LaptopSwitch.IsOn && PowerManager.BatteryStatus != BatteryStatus.NotPresent
+            ? "LaptopSuggestion" : "LaptopDescription");
+        var shutsDown = !LaptopSwitch.IsOn || LaptopShutdownSwitch.IsOn;
+        ModeCard.IsEnabled = DebounceCard.IsEnabled = DelayCard.IsEnabled = OffsetCard.IsEnabled = LostCard.IsEnabled =
+            TestModeCard.IsEnabled = shutsDown;
+        OffsetHint.IsOpen &= shutsDown;
         ModeCard.Description = Texts.Plan(ReadShutdown());
 
         var state = App.Current.State;
@@ -134,7 +152,14 @@ public sealed partial class SettingsPage : Page
             Tls = (TlsMode)Math.Max(0, TlsBox.SelectedIndex),
             UpsName = UpsBox.Text.Trim(),
         };
-        return config with { Ups = [ups, .. config.Ups.Skip(1)], Shutdown = ReadShutdown(), TestMode = TestModeSwitch.IsOn };
+        return config with
+        {
+            Ups = [ups, .. config.Ups.Skip(1)],
+            Shutdown = ReadShutdown(),
+            TestMode = TestModeSwitch.IsOn,
+            LaptopMode = LaptopSwitch.IsOn,
+            LaptopShutdown = LaptopShutdownSwitch.IsOn,
+        };
     }
 
     private bool DiffersFromSaved()
@@ -144,7 +169,9 @@ public sealed partial class SettingsPage : Page
         return PasswordInput.Password.Length > 0
             || edited.Ups[0] with { Password = null } != (saved.Ups.FirstOrDefault() ?? new UpsConfig())
             || edited.Shutdown != saved.Shutdown
-            || edited.TestMode != saved.TestMode;
+            || edited.TestMode != saved.TestMode
+            || edited.LaptopMode != saved.LaptopMode
+            || edited.LaptopShutdown != saved.LaptopShutdown;
     }
 
     private void OnUpsEdited(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs e)

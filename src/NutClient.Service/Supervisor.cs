@@ -47,7 +47,8 @@ public sealed class Supervisor(ConfigStore store, EventStore events, IShutdownAc
         {
             if (!token.IsCancellationRequested) events.Add(kind, ups);
         }
-        var monitors = store.Current.Ups.Select(u => new UpsMonitor(u, Now, _sync, Report, () => _changed = true)).ToList();
+        var config = store.Current;
+        var monitors = config.Ups.Select(u => new UpsMonitor(u, config.WarnOnly, Now, _sync, Report, () => _changed = true)).ToList();
         lock (_sync)
         {
             _monitors = monitors;
@@ -113,6 +114,7 @@ public sealed class Supervisor(ConfigStore store, EventStore events, IShutdownAc
     private ShutdownPlan Plan(TimeSpan now, bool bindingOnly)
     {
         var config = store.Current;
+        if (config.WarnOnly) return ShutdownPlan.None;
         return ShutdownEngine.Combine(
             [.. _monitors.Select(m => (m.Tracker.Evaluate(config.Shutdown, now), m.Tracker.PowerValue))],
             config.MinSupplies, bindingOnly);

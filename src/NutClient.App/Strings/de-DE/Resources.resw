@@ -10,7 +10,7 @@
   <data name="MenuOpen" xml:space="preserve"><value>NUT Client öffnen</value></data>
   <data name="MenuSettings" xml:space="preserve"><value>Einstellungen</value></data>
   <data name="MenuExit" xml:space="preserve"><value>Beenden</value></data>
-  <data name="TipCharge" xml:space="preserve"><value>Akku {0:P0}</value></data>
+  <data name="TipCharge" xml:space="preserve"><value>USV-Akku {0:P0}</value></data>
   <data name="TipRuntime" xml:space="preserve"><value>Laufzeit ca. {0}</value></data>
   <data name="About" xml:space="preserve"><value>ca. {0}</value></data>
   <data name="DurationSeconds" xml:space="preserve"><value>{0} s</value></data>
@@ -59,17 +59,21 @@
   <data name="Plan_Fsd" xml:space="preserve"><value>Fährt herunter, sobald der NUT-Server es anordnet (FSD).</value></data>
   <data name="Plan_Before" xml:space="preserve"><value>Fährt etwa {0} vor der erwarteten Anordnung des NUT-Servers (FSD) herunter.</value></data>
   <data name="Plan_After" xml:space="preserve"><value>Fährt {0} nach der Anordnung des NUT-Servers (FSD) herunter.</value></data>
+  <data name="Plan_WarnOnly" xml:space="preserve"><value>Dieser Laptop warnt nur und fährt nicht herunter.</value></data>
   <data name="OverlayTitle" xml:space="preserve"><value>PC läuft auf USV-Strom</value></data>
+  <data name="OverlayTitleLaptop" xml:space="preserve"><value>Stromausfall – USV läuft auf Akku</value></data>
   <data name="OverlayShutdown" xml:space="preserve"><value>Herunterfahren in</value></data>
   <data name="OverlayShutdownAbout" xml:space="preserve"><value>Herunterfahren voraussichtlich in</value></data>
   <data name="OverlayShutdownTest" xml:space="preserve"><value>Testmodus – würde herunterfahren in</value></data>
-  <data name="OverlayRuntime" xml:space="preserve"><value>Akku reicht noch</value></data>
+  <data name="OverlayRuntime" xml:space="preserve"><value>USV-Akku reicht noch</value></data>
   <data name="OverlayOnBatterySince" xml:space="preserve"><value>Akkubetrieb seit</value></data>
   <data name="OverlayBattery" xml:space="preserve"><value>{0:P0} · Akku reicht noch ca. {1}</value></data>
   <data name="OverlayNoData" xml:space="preserve"><value>Keine Verbindung zur USV – letzter bekannter Stand</value></data>
   <data name="OverlayCharge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Akkuladung</value></data>
   <data name="OverlayCollapse.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Verkleinern</value></data>
   <data name="OverlayCollapse.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verkleinern</value></data>
+  <data name="OverlayClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bis zur nächsten Warnung ausblenden</value></data>
+  <data name="OverlayClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bis zur nächsten Warnung ausblenden</value></data>
   <data name="OverlayExpand.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vergrößern</value></data>
   <data name="OverlayExpand.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vergrößern</value></data>
   <data name="ServiceBar.Title" xml:space="preserve"><value>Dienst läuft nicht</value></data>
@@ -99,6 +103,7 @@
   <data name="Login_NotConfigured" xml:space="preserve"><value>nicht angemeldet</value></data>
   <data name="Login_LoggedIn" xml:space="preserve"><value>angemeldet</value></data>
   <data name="Login_Denied" xml:space="preserve"><value>Anmeldung abgelehnt</value></data>
+  <data name="Login_ReadOnly" xml:space="preserve"><value>nur lesend</value></data>
   <data name="OnBatteryFor" xml:space="preserve"><value>Seit {0} im Akkubetrieb</value></data>
   <data name="ShutdownIn" xml:space="preserve"><value>Herunterfahren in {0}</value></data>
   <data name="ShutdownInAbout" xml:space="preserve"><value>Herunterfahren voraussichtlich in ca. {0}</value></data>
@@ -144,6 +149,13 @@
   <data name="TestChooseUps" xml:space="preserve"><value>Verbunden. Bitte wählen Sie einen USV-Namen: {0}</value></data>
   <data name="TestLoginDenied" xml:space="preserve"><value>Verbunden, aber der Server lehnt Benutzername oder Passwort ab.</value></data>
   <data name="SectionShutdown.Text" xml:space="preserve"><value>Herunterfahren</value></data>
+  <data name="LaptopCard.Header" xml:space="preserve"><value>Laptop-Modus</value></data>
+  <data name="LaptopDescription" xml:space="preserve"><value>Nur warnen, nicht herunterfahren. Ist der Server unterwegs nicht erreichbar, erscheint keine Meldung.</value></data>
+  <data name="LaptopSuggestion" xml:space="preserve"><value>Dieses Gerät hat anscheinend einen eigenen Akku. Im Laptop-Modus warnt es bei Stromausfall nur, statt herunterzufahren.</value></data>
+  <data name="LaptopSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Laptop-Modus</value></data>
+  <data name="LaptopShutdownCard.Header" xml:space="preserve"><value>Trotz eingebautem Akku herunterfahren</value></data>
+  <data name="LaptopShutdownCard.Description" xml:space="preserve"><value>Es gelten die Einstellungen unten. Der Laptop fährt auch herunter, wenn während eines Stromausfalls die Verbindung abbricht, zum Beispiel weil Sie ihn mitnehmen.</value></data>
+  <data name="LaptopShutdownSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Trotz eingebautem Akku herunterfahren</value></data>
   <data name="ModeCard.Header" xml:space="preserve"><value>Wann herunterfahren</value></data>
   <data name="ModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wann herunterfahren</value></data>
   <data name="ModeImmediate.Content" xml:space="preserve"><value>Sofort</value></data>

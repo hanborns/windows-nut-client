@@ -11,7 +11,10 @@ namespace NutClient.App;
 /// <summary>What the service last reported. Changes and events are raised on the UI thread.</summary>
 public sealed class AppState(DispatcherQueue queue, string pipeName)
 {
+    private static readonly TimeSpan StaleAfter = TimeSpan.FromMinutes(5);
+
     private long _receivedAt;
+    private long? _outageLostAt;
 
     public bool ServiceAvailable { get; private set; }
 
@@ -31,6 +34,12 @@ public sealed class AppState(DispatcherQueue queue, string pipeName)
 
     public bool OutageActive => ServiceAvailable && Configured
         && (Snapshot.Plan.Initiated || Snapshot.Ups.Any(u => u.OnBattery || u.ForcedShutdown));
+
+    /// <summary>1 on battery, 2 battery low, 3 FSD.</summary>
+    public int OutageLevel => PrimaryUps is not { } ups ? 0 : ups.ForcedShutdown ? 3 : ups.LowBattery ? 2 : ups.OnBattery ? 1 : 0;
+
+    /// <summary>The UPS was last seen on battery, but that was long ago.</summary>
+    public bool OutageStale => _outageLostAt is { } at && Stopwatch.GetElapsedTime(at) >= StaleAfter;
 
     /// <summary>The UPS that matters most when there is room for only one.</summary>
     public UpsSnapshot? PrimaryUps => Snapshot.Ups
@@ -82,6 +91,9 @@ public sealed class AppState(DispatcherQueue queue, string pipeName)
             Snapshot = snapshot;
             _receivedAt = Stopwatch.GetTimestamp();
             ServiceAvailable = Contacted = true;
+            var affected = snapshot.Ups.Where(u => u.OnBattery || u.ForcedShutdown).ToList();
+            if (affected.Count > 0 && affected.All(u => u.Connection == ConnectionState.Lost)) _outageLostAt ??= _receivedAt;
+            else _outageLostAt = null;
             Changed?.Invoke();
         }
         if (message.Config is { } config)

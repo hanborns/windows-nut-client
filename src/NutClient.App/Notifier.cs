@@ -35,11 +35,15 @@ public static class Notifier
     {
         if (entry.Kind is EventKind.ServiceStarted or EventKind.ConfigurationChanged) return;
 
+        var state = App.Current.State;
+        // A laptop on the road cannot reach the server. That only matters during a power failure.
+        if (state.Config.LaptopMode && !state.OutageActive && entry.Kind is EventKind.ConnectionLost or EventKind.ConnectionRestored) return;
+
         var urgent = entry.Kind is EventKind.PowerLost or EventKind.LowBattery or EventKind.ForcedShutdown
             or EventKind.ShutdownStarted or EventKind.ShutdownFailed;
-        var title = Texts.EventTitle(entry);
+        var title = entry.Kind == EventKind.PowerLost && state.Config.WarnOnly ? Texts.Get("OverlayTitleLaptop") : Texts.EventTitle(entry);
         var text = entry.Kind == EventKind.PowerLost
-            ? Texts.Plan(App.Current.State.Config.Shutdown)
+            ? Texts.Plan(state.Config)
             : Texts.EventDetail(entry);
 
         if (_registered)
