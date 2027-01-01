@@ -8,6 +8,19 @@ Shuts a Windows PC down in time when the power fails, using a UPS that is attach
 
 Windows 10 1809 or later on x64, x86 and ARM64. German and English.
 
+![Overview with battery charge, runtime, load and voltages](docs/screenshots/overview.png)
+
+During a power failure, this card stays on top of all windows:
+
+![Card with the countdown to the shutdown](docs/screenshots/power-failure.png)
+
+<details>
+<summary>Settings</summary>
+
+![Settings for the connection to the NUT server](docs/screenshots/settings.png)
+
+</details>
+
 ## Installation
 
 Download the installer from the [releases](https://github.com/hanborns/windows-nut-client/releases).
